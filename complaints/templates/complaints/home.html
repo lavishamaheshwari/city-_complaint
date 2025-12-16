@@ -1,0 +1,11 @@
+{% extends 'complaints/base.html' %}
+{% block title %}Home - City Complaint Portal{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;">
+    <h1>Welcome to the City Complaint Portal</h1>
+    <p>Report city issues like broken streetlights, water supply problems, or garbage collection delays. Help us make
+        your city better!</p>
+    <a href="{% url 'submit_complaint' %}"><button>Submit a Complaint</button></a>
+    <a href="{% url 'dashboard' %}"><button>View Dashboard</button></a>
+</div>
+{% endblock %}

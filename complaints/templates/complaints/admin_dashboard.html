@@ -1,0 +1,133 @@
+{% extends 'complaints/base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<label><strong>Filter by Status:</strong></label>
+<select id="statusFilter" style="padding:6px; margin-bottom:15px;">
+    <option value="All">All</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Done">Done</option>
+</select>
+
+<div style="overflow-x:auto; margin-bottom: 20px;">
+    <table border="1" cellpadding="5" cellspacing="0" id="complaint-table">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Urgency</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for complaint in complaints %}
+        <tr data-lat="{{ complaint.latitude }}" data-lng="{{ complaint.longitude }}"
+            data-status="{{ complaint.status }}">
+
+            <td>{{ complaint.id }}</td>
+            <td>{{ complaint.name }}</td>
+            <td>{{ complaint.email }}</td>
+            <td>{{ complaint.contact_number }}</td>
+            <td>{{ complaint.department }}</td>
+            <td>{{ complaint.description|truncatechars:50 }}</td>
+            <td>{{ complaint.urgency }}</td>
+
+            <td>
+                {% if complaint.status == 'Done' %}
+                🟩 Done
+                {% else %}
+                🟧 In-Progress
+                {% endif %}
+            </td>
+
+            <td>
+                {% if complaint.status != 'Done' %}
+                <form method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="complaint_id" value="{{ complaint.id }}">
+                    <input type="hidden" name="action" value="mark_done">
+                    <button type="submit">Mark Done</button>
+                </form>
+                {% else %}
+                ✅
+                {% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- Map -->
+<div id="map" style="height: 500px; width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    var map = L.map('map').setView([24.8607, 67.0011], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var markers = [];
+
+    // Add markers for complaints
+    var rows = document.querySelectorAll('#complaint-table tr[data-lat]');
+
+    rows.forEach(row => {
+        var lat = parseFloat(row.dataset.lat);
+        var lng = parseFloat(row.dataset.lng);
+        var status = row.dataset.status;
+
+        if (!isNaN(lat) && !isNaN(lng)) {
+
+            // Circle color
+            var color = (status === "Done") ? "green" : "orange";
+
+            var circle = L.circle([lat, lng], {
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.6,
+                radius: 200
+            }).addTo(map);
+
+            circle.bindPopup(
+                "<b>" + row.children[1].innerText + "</b><br>" +
+                row.children[5].innerText + "<br>" +
+                "Urgency: " + row.children[6].innerText + "<br>" +
+                "Status: " + status
+            );
+
+            row.addEventListener("click", () => {
+                map.setView([lat, lng], 16);
+                circle.openPopup();
+            });
+
+            markers.push({ circle: circle, row: row, status: status });
+        }
+    });
+
+    // Filter logic
+    document.getElementById("statusFilter").addEventListener("change", function () {
+        var selected = this.value;
+
+        markers.forEach(item => {
+            var show = (selected === "All" || selected === item.status);
+
+            if (show) map.addLayer(item.circle);
+            else map.removeLayer(item.circle);
+
+            item.row.style.display = show ? "" : "none";
+        });
+    });
+</script>
+
+{% endblock %}

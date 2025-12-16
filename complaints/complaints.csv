@@ -1,0 +1,115 @@
+complaint_id,description,location,department,status,urgency
+1,Streetlight not working in the main street,Karachi,Electricity,In Progress,High
+2,Garbage not collected from residential area,Karachi,Water & Sanitation,In Progress,Medium
+3,Water leakage in main pipeline near school,Karachi,Water & Sanitation,In Progress,High
+4,Road potholes causing accidents on highway,Karachi,Roads & Transport,In Progress,High
+5,Broken park benches in central park,Karachi,Roads & Transport,Done,Low
+6,Illegal dumping of garbage in empty lot,Karachi,Water & Sanitation,In Progress,Medium
+7,Traffic signal not working at junction,Karachi,Electricity,In Progress,High
+8,Foul smell from drainage system near market,Karachi,Water & Sanitation,In Progress,Medium
+9,Overflowing sewer near residential block,Karachi,Water & Sanitation,In Progress,High
+10,Broken traffic lights near school,Karachi,Electricity,In Progress,High
+11,Water supply interruption in sector 5,Karachi,Water & Sanitation,Done,Medium
+12,Park fountain not working in central park,Karachi,Roads & Transport,Done,Low
+complaint_id,description,location,department,status,urgency
+1,Streetlight not working in the main street,Karachi,Electricity,In Progress,High
+2,Garbage not collected from residential area,Karachi,Water & Sanitation,In Progress,Medium
+3,Water leakage in main pipeline near school,Karachi,Water & Sanitation,In Progress,High
+4,Road potholes causing accidents on highway,Karachi,Roads & Transport,In Progress,High
+5,Broken park benches in central park,Karachi,Roads & Transport,Done,Low
+6,Illegal dumping of garbage in empty lot,Karachi,Water & Sanitation,In Progress,Medium
+7,Traffic signal not working at junction,Karachi,Electricity,In Progress,High
+8,Foul smell from drainage system near market,Karachi,Water & Sanitation,In Progress,Medium
+9,Overflowing sewer near residential block,Karachi,Water & Sanitation,In Progress,High
+10,Broken traffic lights near school,Karachi,Electricity,In Progress,High
+11,Water supply interruption in sector 5,Karachi,Water & Sanitation,Done,Medium
+12,Park fountain not working in central park,Karachi,Roads & Transport,Done,Low
+13,Streetlight flickering near main road,Clifton,Electricity,In Progress,Medium
+14,Clogged drainage causing flood,Gulshan-e-Iqbal,Water & Sanitation,In Progress,High
+15,Potholes on bridge causing traffic jams,Saddar,Roads & Transport,In Progress,High
+16,Public fountain dry and broken,PECHS,Roads & Transport,Done,Low
+17,Water pipe burst near Karsaz,Karachi,Water & Sanitation,In Progress,High
+18,Electricity outage in Gulshan,Gulshan-e-Iqbal,Electricity,In Progress,High
+19,Garbage not collected in DHA,DHA,Water & Sanitation,In Progress,Medium
+20,Broken street sign on main road,Clifton,Roads & Transport,Done,Low
+21,Traffic jam due to signal malfunction,Korangi,Roads & Transport,In Progress,High
+22,Water leakage in pipeline near Tariq Road,Karachi,Water & Sanitation,In Progress,High
+23,Streetlight not turning on near Bahadurabad,Bahadurabad,Electricity,In Progress,Medium
+24,Overflowing garbage bins in Nazimabad,Nazimabad,Water & Sanitation,In Progress,Medium
+25,Broken traffic barrier near airport road,Karachi,Roads & Transport,In Progress,High
+26,Water pump not working in PECHS park,PECHS,Water & Sanitation,Done,Medium
+27,Streetlight blinking in Gulistan-e-Johar,Gulistan-e-Johar,Electricity,In Progress,Medium
+28,Road erosion after heavy rain near Saddar,Saddar,Roads & Transport,In Progress,High
+29,Drainage clogged in Clifton area,Clifton,Water & Sanitation,In Progress,High
+30,Broken traffic lights near University Road,Karachi,Electricity,In Progress,High
+complaint_id,description,location,department,status,urgency
+31,Streetlight not working near Clifton beach,Clifton,Electricity,In Progress,High
+32,Garbage accumulation in DHA park,DHA,Water & Sanitation,In Progress,Medium
+33,Water supply pipeline burst in Gulshan,Gulshan-e-Iqbal,Water & Sanitation,In Progress,High
+34,Potholes forming on Korangi main road,Korangi,Roads & Transport,In Progress,High
+35,Broken traffic signal at Saddar intersection,Saddar,Electricity,In Progress,High
+36,Overflowing sewer near Bahadurabad market,Bahadurabad,Water & Sanitation,In Progress,High
+37,Park benches damaged in PECHS,PECHS,Roads & Transport,Done,Low
+38,Streetlight flickering on University Road,Karachi,Electricity,In Progress,Medium
+39,Garbage not collected from Nazimabad,Nazimabad,Water & Sanitation,In Progress,Medium
+40,Road erosion near Gulistan-e-Johar,Gulistan-e-Johar,Roads & Transport,In Progress,High
+41,Water pump broken in Clifton block,Clifton,Water & Sanitation,In Progress,High
+42,Traffic jam due to signal malfunction in Korangi,Korangi,Roads & Transport,In Progress,High
+43,Streetlight not turning on near DHA,DHA,Electricity,In Progress,Medium
+44,Illegal dumping in Gulshan park,Gulshan-e-Iqbal,Water & Sanitation,In Progress,Medium
+45,Road potholes causing accident near Saddar,Saddar,Roads & Transport,In Progress,High
+46,Water leakage near Bahadurabad colony,Bahadurabad,Water & Sanitation,In Progress,High
+47,Electricity outage in PECHS street,PECHS,Electricity,In Progress,High
+48,Garbage overflow near University Road,Karachi,Water & Sanitation,In Progress,Medium
+49,Broken traffic lights near Gulistan-e-Johar,Gulistan-e-Johar,Electricity,In Progress,High
+50,Road cracked after rain in Korangi,Korangi,Roads & Transport,In Progress,High
+51,Streetlight not working near Malir,Malir,Electricity,In Progress,High
+52,Garbage overflowing in Korangi park,Korangi,Water & Sanitation,In Progress,Medium
+53,Water supply pipe burst in Saddar,Saddar,Water & Sanitation,In Progress,High
+54,Road potholes causing traffic jam in Clifton,Clifton,Roads & Transport,In Progress,High
+55,Broken traffic signal near University Road,Karachi,Electricity,In Progress,High
+56,Overflowing sewer near PECHS market,PECHS,Water & Sanitation,In Progress,High
+57,Park benches damaged in Gulshan-e-Iqbal,Gulshan-e-Iqbal,Roads & Transport,Done,Low
+58,Streetlight flickering near DHA main road,DHA,Electricity,In Progress,Medium
+59,Garbage not collected from Bahadurabad,Bahadurabad,Water & Sanitation,In Progress,Medium
+60,Road cracks forming near Gulistan-e-Johar,Gulistan-e-Johar,Roads & Transport,In Progress,High
+61,Water pump broken in Clifton block,Clifton,Water & Sanitation,In Progress,High
+62,Traffic jam due to signal failure in Korangi,Korangi,Roads & Transport,In Progress,High
+63,Streetlight not turning on near DHA,DHA,Electricity,In Progress,Medium
+64,Illegal dumping in Gulshan park,Gulshan-e-Iqbal,Water & Sanitation,In Progress,Medium
+65,Road potholes causing accident near Saddar,Saddar,Roads & Transport,In Progress,High
+66,Water leakage near Bahadurabad colony,Bahadurabad,Water & Sanitation,In Progress,High
+67,Electricity outage in PECHS street,PECHS,Electricity,In Progress,High
+68,Garbage overflow near University Road,Karachi,Water & Sanitation,In Progress,Medium
+69,Broken traffic lights near Gulistan-e-Johar,Gulistan-e-Johar,Electricity,In Progress,High
+70,Road cracked after rain in Korangi,Korangi,Roads & Transport,In Progress,High
+71,Streetlight not working near Liaquatabad,Liaquatabad,Electricity,In Progress,High
+72,Garbage collection delay in North Karachi,North Karachi,Water & Sanitation,In Progress,Medium
+73,Water pipe leakage in Landhi,Landhi,Water & Sanitation,In Progress,High
+74,Potholes on Shahrah-e-Faisal,Karachi,Roads & Transport,In Progress,High
+75,Broken traffic signal near Karsaz,Karsaz,Electricity,In Progress,High
+76,Overflowing sewer near Gulshan-e-Iqbal market,Gulshan-e-Iqbal,Water & Sanitation,In Progress,High
+77,Park benches damaged in Clifton park,Clifton,Roads & Transport,Done,Low
+78,Streetlight flickering near Malir road,Malir,Electricity,In Progress,Medium
+79,Garbage not collected from Nazimabad,Nazimabad,Water & Sanitation,In Progress,Medium
+80,Road erosion near Saddar bridge,Saddar,Roads & Transport,In Progress,High
+81,Water pump not working near PECHS,PECHS,Water & Sanitation,Done,Medium
+82,Traffic jam due to broken signal near Korangi,Korangi,Roads & Transport,In Progress,High
+83,Streetlight not turning on near DHA phase 5,DHA,Electricity,In Progress,Medium
+84,Illegal garbage dumping near Gulshan colony,Gulshan-e-Iqbal,Water & Sanitation,In Progress,Medium
+85,Road potholes near Bahadurabad market,Bahadurabad,Roads & Transport,In Progress,High
+86,Water leakage near Korangi industrial area,Korangi,Water & Sanitation,In Progress,High
+87,Electricity outage near Gulistan-e-Johar,Gulistan-e-Johar,Electricity,In Progress,High
+88,Garbage overflow near Clifton beach,Clifton,Water & Sanitation,In Progress,Medium
+89,Broken traffic lights near University Road,Karachi,Electricity,In Progress,High
+90,Road cracked near Malir cantonment,Malir,Roads & Transport,In Progress,High
+91,Streetlight not working in Landhi,Landhi,Electricity,In Progress,High
+92,Garbage not collected from Korangi market,Korangi,Water & Sanitation,In Progress,Medium
+93,Water supply interruption in Saddar,Saddar,Water & Sanitation,In Progress,High
+94,Road potholes near Shahrah-e-Pakistan,Karachi,Roads & Transport,In Progress,High
+95,Broken traffic signal near Clifton,Clifton,Electricity,In Progress,High
+96,Overflowing sewer near DHA colony,DHA,Water & Sanitation,In Progress,High
+97,Park benches damaged in Gulshan park,Gulshan-e-Iqbal,Roads & Transport,Done,Low
+98,Streetlight flickering near PECHS road,PECHS,Electricity,In Progress,Medium
+99,Garbage not collected from Bahadurabad,Bahadurabad,Water & Sanitation,In Progress,Medium
+100,Road erosion after heavy rain near Gulistan-e-Johar,Gulistan-e-Johar,Roads & Transport,In Progress,High

@@ -1,0 +1,100 @@
+{% extends 'complaints/base.html' %}
+
+{% block name %}Dashboard{% endblock %}
+{% block main_class %}full-width{% endblock %}
+
+{% block content %}
+<h1>Complaint Dashboard</h1>
+
+<div class="flex-container" style="display: flex; gap: 10px; margin-top: 10px; height: 600px;">
+
+    <div style="flex: 1; overflow-y: auto;">
+        {% if complaints %}
+        <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse: collapse;">
+            <tr>
+                <th>Description</th>
+                <th>Department</th>
+                <th>Urgency</th>
+                <th>Status</th>
+            </tr>
+            {% for complaint in complaints %}
+            <tr style="cursor:pointer;">
+                <!-- <td>{{ complaint.id }}</td>
+                <td>{{ complaint.name }}</td> -->
+                <td>{{ complaint.description|truncatechars:50 }}</td>
+                <td>{{ complaint.department }}</td>
+                <td>{{ complaint.urgency }}</td>
+                <td>{{ complaint.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No complaints submitted yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Right: Leaflet Map -->
+    <div style="flex: 1;">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+        <div id="map" style="height: 100%; width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Initialize map
+    var map = L.map('map').setView([24.8607, 67.0011], 12); // Karachi center
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Load complaints data
+    var complaints = {{ map_data| safe }};
+    var markers = {}; // store markers by complaint id
+
+    complaints.forEach(function (c) {
+        var color = 'green';
+        if (c.urgency === 'Medium') color = 'orange';
+        if (c.urgency === 'High') color = 'red';
+
+        var markerIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-' + color + '.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        var content = "<b>" + c.name + "</b><br>" +
+            c.description + "<br>" +
+            "Urgency: " + c.urgency +
+            "<br>Status: " + c.status +
+            "<br>Department: " + c.department;
+
+        var marker = L.marker([c.lat, c.lng], { icon: markerIcon }).addTo(map);
+        marker.bindPopup(content);
+
+        markers[c.id] = marker;
+    });
+
+    // Add click event to table rows
+    var rows = document.querySelectorAll("table tr");
+    rows.forEach(function (row, index) {
+        if (index === 0) return; // skip header
+        row.addEventListener("click", function () {
+            var complaintId = parseInt(this.cells[0].textContent);
+            var marker = markers[complaintId];
+            if (marker) {
+                map.setView(marker.getLatLng(), 16);
+                marker.openPopup();
+            }
+        });
+    });
+</script>
+
+{% endblock %}
